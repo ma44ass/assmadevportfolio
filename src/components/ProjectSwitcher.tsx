@@ -1,7 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Folder, ExternalLink, Github, X, Maximize2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Folder, ExternalLink, X, Maximize2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { OSWindow } from './OSWindow';
+
+const Github = ({ size = 24, className = "" }: { size?: number, className?: string }) => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.2c3-.3 6-1.5 6-6.5 0-1.4-.5-2.5-1.5-3.4.1-.3.6-1.6-.1-3.3 0 0-1.2-.4-3.9 1.4a12.3 12.3 0 0 0-7 0C6 2.7 4.8 3.1 4.8 3.1c-.8 1.7-.2 3 .1 3.3-1 1-1.5 2-1.5 3.4 0 5 3 6.2 6 6.5-.4.4-.8 1.1-.9 2.2-.8.4-2.8 1-4-1.1 0 0-.7-1.3-2-1.4 0 0-1.2 0-.1.8 0 0 .8 1.2 1.4 2.4 0 0 1.3 3.9 7 2.6v2" />
+  </svg>
+);
 
 type Project = {
   id: string;
@@ -34,20 +51,20 @@ const projects: Project[] = [
     summary: 'A competitive platform for developers featuring real-time multiplayer true/false quizzes, daily challenges, interactive leaderboards, and a dedicated admin panel for content management.',
     architecture: 'Built on the MERN stack using Socket.IO for live matchmaking and real-time communication. Features secure authentication with JWT and bcrypt, request validation via Zod, and automated email services through Brevo.',
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Tailwind CSS', 'JWT'],
-    liveUrl: '#',
+    liveUrl: 'https://code-arena-project.vercel.app/',
     githubUrl: 'https://github.com/maryamKR/CodeArena-Project',
     images: ['/codearena-1.png', '/codearena-2.png', '/codearena-3.png', '/codearena-4.png', '/codearena-5.png']
   },
   {
     id: 'b2b-platform',
     name: 'Deep-Sea Fishing & Storage SPA',
-    role: 'Frontend Developer & UI Designer',
+    role: 'Frontend Developer',
     summary: 'A bilingual B2B platform for a deep-sea fishing and cold storage enterprise. Designed to showcase international shipping capabilities, facility capacities, and drive client conversions.',
     architecture: 'Built with React 18 and Vite. Features a custom translation engine for instant locale switching, Framer Motion for fluid UI transitions, and robust anti-scraping protections.',
     tech: ['React 18', 'Vite', 'Tailwind CSS', 'Framer Motion'],
     liveUrl: 'https://pescadosuroceano.vercel.app',
     githubUrl: 'https://github.com/ma44ass/pescadosuroceano',
-    images: ['/b2b-1.png', '/b2b-2.png', '/b2b-3.png', '/b2b-4']
+    images: ['/b2b-1.png', '/b2b-2.png', '/b2b-3.png', '/b2b-4.png']
   }
 ];
 
