@@ -17,7 +17,7 @@ const certificates: Certificate[] = [
     id: 'cert-1',
     name: 'Meta Back-End Developer Professional Certificate',
     issuer: 'Meta',
-    date: 'Feb 2026',
+    date: 'Feb 2025',
     credentialId: 'YD97GERTKQBB',
     skills: ['Python', 'Django', 'REST APIs', 'Databases', 'Version Control'],
     description: 'Professional-level back-end development training covering Python, Django, REST API design, and database management for production-grade web applications.'

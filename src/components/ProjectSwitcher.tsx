@@ -87,17 +87,17 @@ const ProjectSwitcher: React.FC = () => {
   }, [activeProject, currentImageIndex, isLightboxOpen]);
 
   return (
-    <section id="projects" className="py-24 max-w-6xl mx-auto px-4">
-      <div className="mb-12">
-        <h2 className="text-4xl md:text-5xl font-bold mb-4">/Selected_Works</h2>
-        <p className="text-xl font-medium max-w-2xl text-muted">
+    <section id="projects" className="pt-8 pb-16 md:py-24 max-w-6xl mx-auto px-4">
+      <div className="mb-8 md:mb-12">
+        <h2 className="text-3xl md:text-5xl font-bold mb-2 md:mb-4">/Selected_Works</h2>
+        <p className="text-lg md:text-xl font-medium max-w-2xl text-muted">
           A showcase of system architectures and pixel-perfect interfaces.
         </p>
       </div>
 
       <div className="flex flex-col gap-4">
         {/* Filesystem Tabs */}
-        <div className="flex gap-2 overflow-x-auto pb-2">
+        <div className="flex gap-2 overflow-x-auto pb-4 brutal-scroll">
           {projects.map((project) => (
             <button
               key={project.id}
@@ -126,17 +126,17 @@ const ProjectSwitcher: React.FC = () => {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
               transition={{ duration: 0.2 }}
-              className="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-2 gap-8 h-full"
+              className="p-4 md:p-8 grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 h-full"
             >
               <div className="flex flex-col gap-4">
                 {/* Image / Mockup Area with Slideshow */}
                 <div
-                  className="aspect-video bg-charcoal brutal-border shadow-retro-sm relative group hover:-translate-y-1 hover:-translate-x-1 hover:shadow-retro transition-all duration-300 cursor-zoom-in overflow-hidden"
-                  onClick={() => activeProject.images && setIsLightboxOpen(true)}
+                  className="aspect-video bg-charcoal brutal-border shadow-retro-sm relative group md:hover:-translate-y-1 md:hover:-translate-x-1 md:hover:shadow-retro transition-all duration-300 md:cursor-zoom-in overflow-hidden"
+                  onClick={() => window.innerWidth >= 768 && activeProject.images && setIsLightboxOpen(true)}
                 >
                   {/* Overlay icon on hover */}
                   {activeProject.images && activeProject.images.length > 0 && (
-                    <div className="absolute inset-0 bg-charcoal/40 opacity-0 group-hover:opacity-100 transition-opacity z-20 flex items-center justify-center backdrop-blur-[2px]">
+                    <div className="absolute inset-0 bg-charcoal/40 opacity-0 md:group-hover:opacity-100 transition-opacity z-20 hidden md:flex items-center justify-center backdrop-blur-[2px]">
                       <div className="bg-primary text-canvas font-mono font-bold px-4 py-2 brutal-border flex items-center gap-2">
                         <Maximize2 size={18} /> Enlarge
                       </div>
@@ -184,7 +184,7 @@ const ProjectSwitcher: React.FC = () => {
 
               {/* Project Details */}
               <div className="flex flex-col">
-                <h3 className="text-3xl font-bold mb-4">{activeProject.name}</h3>
+                <h3 className="text-2xl md:text-3xl font-bold mb-4">{activeProject.name}</h3>
 
                 <div className="space-y-6 flex-1">
                   {activeProject.role && (
@@ -214,11 +214,11 @@ const ProjectSwitcher: React.FC = () => {
 
                 <div className="flex gap-4 mt-8 pt-6 border-t-2 border-charcoal border-dashed">
                   {activeProject.liveUrl !== '#' && (
-                    <a href={activeProject.liveUrl} target="_blank" rel="noreferrer" className="brutal-btn bg-primary text-sm py-2 px-4 flex-1 sm:flex-none">
+                    <a href={activeProject.liveUrl} target="_blank" rel="noreferrer" className="brutal-btn bg-primary text-sm py-2 px-4 flex-1 sm:flex-none whitespace-nowrap">
                       View Live <ExternalLink size={16} />
                     </a>
                   )}
-                  <a href={activeProject.githubUrl} target="_blank" rel="noreferrer" className="brutal-btn-secondary text-sm py-2 px-4 flex-1 sm:flex-none">
+                  <a href={activeProject.githubUrl} target="_blank" rel="noreferrer" className="brutal-btn-secondary text-sm py-2 px-4 flex-1 sm:flex-none whitespace-nowrap">
                     Source <Github size={16} />
                   </a>
                 </div>

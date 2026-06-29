@@ -7,7 +7,7 @@ const FloatingThemeToggle: React.FC = () => {
   const { theme, cycleTheme } = useTheme();
 
   return (
-    <div className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50 flex flex-col gap-4">
+    <div className="hidden md:flex fixed bottom-8 right-8 z-50 flex-col gap-4">
       <motion.button
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}

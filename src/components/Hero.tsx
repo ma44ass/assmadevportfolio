@@ -24,53 +24,58 @@ const Hero: React.FC = () => {
   };
 
   return (
-    <section className="min-h-[calc(100vh-4rem)] flex items-center pt-8 pb-16 md:py-0">
-      <div className="max-w-6xl mx-auto px-4 w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+    <section className="min-h-[calc(100vh-4rem)] flex items-center pt-6 pb-12 md:py-0">
+      <div className="max-w-6xl mx-auto px-4 w-full grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 items-center">
 
         {/* Left Column - Typography */}
-        <div className="flex flex-col items-start gap-6">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 bg-badge border-2 border-charcoal px-3 py-1 font-mono text-sm font-bold shadow-retro-sm"
-          >
-            <span>System Status:</span>
-            <span className="text-charcoal flex items-center gap-1.5">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#88D498] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#88D498]"></span>
+        <div className="flex flex-col items-start">
+
+          {/* Tight text block */}
+          <div className="flex flex-col gap-3 md:gap-5">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex self-start items-center gap-2 bg-badge border-2 border-charcoal px-3 py-1 font-mono text-xs md:text-sm font-bold shadow-retro-sm"
+            >
+              <span>System Status:</span>
+              <span className="text-charcoal flex items-center gap-1.5">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#88D498] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#88D498]"></span>
+                </span>
+                ONLINE
               </span>
-              ONLINE
-            </span>
-          </motion.div>
+            </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-4xl md:text-6xl font-bold leading-[1.1]"
-          >
-            Hello! <br />I'm Assma.
-          </motion.h1>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="text-3xl md:text-6xl font-bold leading-[1.1]"
+            >
+              Hello! <br />I'm Assma.
+            </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-lg md:text-xl font-medium max-w-md text-muted"
-          >
-            Full Stack Developer building performant, data informed web applications where analytics shapes UX decisions and clean logic powers accessible, intuitive interfaces.
-          </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="text-base md:text-xl font-medium max-w-md text-muted"
+            >
+              Full Stack Developer building performant, data‑informed web applications where analytics shapes UX decisions and clean logic powers accessible, intuitive interfaces.
+            </motion.p>
+          </div>
 
+          {/* CTA — immediately below text, thumb-friendly */}
           <motion.button
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
             onClick={scrollToProjects}
-            className="brutal-btn mt-4 text-lg px-8 py-4"
+            className="brutal-btn mt-5 md:mt-8 text-base md:text-lg px-6 md:px-8 py-3 md:py-4"
           >
-            View Work <ArrowRight size={24} />
+            View Work <ArrowRight size={20} />
           </motion.button>
         </div>
 
@@ -79,7 +84,7 @@ const Hero: React.FC = () => {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="relative w-full max-w-md mx-auto md:max-w-none"
+          className="relative w-full max-w-sm mx-auto md:max-w-none"
         >
           {/* Monitor Frame */}
           <div className="brutal-window aspect-[4/3] relative z-10 bg-card">
@@ -94,15 +99,15 @@ const Hero: React.FC = () => {
             </div>
 
             {/* Monitor Screen */}
-            <div className="flex-1 bg-termBg text-termCmd p-6 font-mono overflow-hidden relative flex flex-col justify-center transition-colors duration-300">
-              <div className="absolute top-4 left-4 flex items-center gap-2 text-xs opacity-50">
+            <div className="flex-1 bg-termBg text-termCmd p-4 md:p-6 font-mono overflow-hidden relative flex flex-col justify-center transition-colors duration-300">
+              <div className="absolute top-3 left-4 flex items-center gap-2 text-xs opacity-50">
                 <Code2 size={14} /> /bin/bash
               </div>
 
-              <div className="mt-6 space-y-4">
-                <p>{'>'} Initialize system...</p>
-                <p>{'>'} Loading core modules...</p>
-                <div className="flex items-center gap-2 text-xl md:text-2xl font-bold text-primary mt-4">
+              <div className="mt-4 space-y-2 md:space-y-4">
+                <p className="text-xs md:text-sm">{'>'} Initialize system...</p>
+                <p className="text-xs md:text-sm">{'>'} Loading core modules...</p>
+                <div className="flex items-center gap-2 text-base md:text-2xl font-bold text-primary mt-2 md:mt-4">
                   <span>{'>'}</span>
                   <span className="relative">
                     {stackCategories[currentStackIndex]}
