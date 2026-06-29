@@ -62,8 +62,8 @@ const projects: Project[] = [
     summary: 'A bilingual B2B platform for a deep-sea fishing and cold storage enterprise. Designed to showcase international shipping capabilities, facility capacities, and drive client conversions.',
     architecture: 'Built with React 18 and Vite. Features a custom translation engine for instant locale switching, Framer Motion for fluid UI transitions, and robust anti-scraping protections.',
     tech: ['React 18', 'Vite', 'Tailwind CSS', 'Framer Motion'],
-    liveUrl: 'https://github.com/ma44ass/oceancatchinter.git',
-    githubUrl: 'https://github.com/ma44ass/pescadosuroceano',
+    liveUrl: 'https://oceancatchinter.vercel.app/',
+    githubUrl: 'https://github.com/ma44ass/oceancatchinter.git',
     images: ['/b2b-1.png', '/b2b-2.png', '/b2b-3.png', '/b2b-4.png']
   }
 ];
