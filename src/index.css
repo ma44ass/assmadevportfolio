@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* 1. Light Mode */
+    --bg-canvas: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --text-primary: #000000;
+    --text-muted: #4D4D4D;
+    --color-accent: #FF7A00;
+    --color-badge: #F5F5F5;
+    --color-term-bg: #1A1A1A;
+    --color-term-cmd: #FF7A00;
+    --color-term-prompt: #F5F5F5;
+  }
+
+  .dark {
+    /* 2. Dark Mode */
+    --bg-canvas: #111111;
+    --bg-card: #1A1A1A;
+    --text-primary: #F2F2F2;
+    --text-muted: #A6A6A6;
+    --color-accent: #FF8C26;
+    --color-badge: #262626;
+    --color-term-bg: #0A0A0A;
+    --color-term-cmd: #FF8C26;
+    --color-term-prompt: #262626;
+  }
+
+  .contrast {
+    /* 3. Contrast Mode */
+    --bg-canvas: #000000;
+    --bg-card: #000000;
+    --text-primary: #FFFFFF;
+    --text-muted: #FFFFFF;
+    --color-accent: #FFFF00;
+    --color-badge: #000000;
+    --color-term-bg: #000000;
+    --color-term-cmd: #FFFF00;
+    --color-term-prompt: #000000;
+  }
+
+  body {
+    @apply bg-canvas text-charcoal font-sans antialiased overflow-x-hidden selection:bg-primary selection:text-charcoal transition-colors duration-300;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+
+  code, pre {
+    @apply font-mono;
+  }
+}
+
+@layer components {
+  /* Neo-brutalist Base Utilities */
+  .brutal-border {
+    @apply border-2 border-charcoal transition-colors duration-300;
+  }
+
+  .brutal-shadow {
+    @apply shadow-retro transition-all duration-300;
+  }
+
+  .brutal-shadow-lg {
+    @apply shadow-retro-lg transition-all duration-300;
+  }
+
+  .brutal-shadow-sm {
+    @apply shadow-retro-sm transition-all duration-300;
+  }
+
+  /* Buttons */
+  .brutal-btn {
+    @apply brutal-border brutal-shadow bg-primary text-canvas font-mono font-bold px-6 py-3 
+           hover:-translate-y-[2px] hover:-translate-x-[2px] hover:shadow-retro-lg
+           active:translate-y-[2px] active:translate-x-[2px] active:shadow-none
+           flex items-center justify-center gap-2 outline-none 
+           focus-visible:ring-2 focus-visible:ring-charcoal focus-visible:ring-offset-2 focus-visible:ring-offset-canvas
+           transition-all duration-300;
+  }
+
+  /* For contrast, we want the button text to be background color */
+  .brutal-btn-secondary {
+    @apply brutal-btn bg-card text-charcoal;
+  }
+
+  /* Card */
+  .brutal-card {
+    @apply bg-card brutal-border brutal-shadow transition-colors duration-300;
+  }
+
+  /* Window Container */
+  .brutal-window {
+    @apply bg-card brutal-border brutal-shadow-lg overflow-hidden flex flex-col transition-colors duration-300;
+  }
+
+  .brutal-window-header {
+    @apply border-b-2 border-charcoal bg-termPrompt px-4 py-2 flex items-center gap-3 font-mono text-sm font-bold transition-colors duration-300;
+  }
+
+  .brutal-window-dot {
+    @apply w-3 h-3 rounded-full border-2 border-charcoal transition-colors duration-300;
+  }
+}
+
+/* Custom Scrollbar for Terminal */
+.terminal-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.terminal-scroll::-webkit-scrollbar-track {
+  background: var(--color-term-bg);
+  border-left: 2px solid var(--text-primary);
+}
+
+.terminal-scroll::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border: 2px solid var(--text-primary);
+}
+
+/* Native dialog styling */
+.cert-dialog {
+  margin: auto;
+  animation: dialog-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cert-dialog::backdrop {
+  background: var(--bg-card);
+  opacity: 0.85;
+  backdrop-filter: blur(4px);
+  animation: backdrop-in 0.3s ease both;
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(32px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
