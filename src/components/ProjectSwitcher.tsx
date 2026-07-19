@@ -40,7 +40,7 @@ const projects: Project[] = [
     summary: 'A collaborative Kanban project management tool featuring drag-and-drop boards, automated overdue email alerts, and an analytics dashboard to track team productivity.',
     architecture: 'Built on the MERN stack with Socket.IO for real-time state synchronization. Secured via httpOnly JWTs and rate limiting, integrating Gemini 2.5 Flash for AI-driven task prioritization.',
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Gemini AI', 'Brevo', 'JWT'],
-    liveUrl: 'https://task-flow-project-beryl.vercel.app',
+    liveUrl:'',
     githubUrl: 'https://github.com/maryamKR/TaskFlow-Project',
     images: ['/taskflow-1.png', '/taskflow-2.png', '/taskflow-3.png', '/taskflow-4.png']
   },
@@ -51,7 +51,7 @@ const projects: Project[] = [
     summary: 'A competitive platform for developers featuring real-time multiplayer true/false quizzes, daily challenges, interactive leaderboards, and a dedicated admin panel for content management.',
     architecture: 'Built on the MERN stack using Socket.IO for live matchmaking and real-time communication. Features secure authentication with JWT and bcrypt, request validation via Zod, and automated email services through Brevo.',
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Tailwind CSS', 'JWT'],
-    liveUrl: 'https://code-arena-project.vercel.app/',
+    liveUrl: '',
     githubUrl: 'https://github.com/maryamKR/CodeArena-Project',
     images: ['/codearena-1.png', '/codearena-2.png', '/codearena-3.png', '/codearena-4.png', '/codearena-5.png']
   },
@@ -91,7 +91,7 @@ const ProjectSwitcher: React.FC = () => {
       <div className="mb-8 md:mb-12">
         <h2 className="text-3xl md:text-5xl font-bold mb-2 md:mb-4">/Selected_Works</h2>
         <p className="text-lg md:text-xl font-medium max-w-2xl text-muted">
-          A showcase of system architectures and pixel-perfect interfaces.
+          A showcase of system architectures and pixel perfect interfaces.
         </p>
       </div>
 
@@ -213,8 +213,11 @@ const ProjectSwitcher: React.FC = () => {
                 </div>
 
                 <div className="flex gap-4 mt-8 pt-6 border-t-2 border-charcoal border-dashed">
-                  {activeProject.liveUrl !== '#' && (
-                    <a href={activeProject.liveUrl} target="_blank" rel="noreferrer" className="brutal-btn bg-primary text-sm py-2 px-4 flex-1 sm:flex-none whitespace-nowrap">
+                  {activeProject.liveUrl && activeProject.liveUrl.trim() !== '' && (
+                    <a 
+                    href={activeProject.liveUrl} 
+                    target="_blank" rel="noreferrer" 
+                    className="brutal-btn bg-primary text-sm py-2 px-4 flex-1 sm:flex-none whitespace-nowrap">
                       View Live <ExternalLink size={16} />
                     </a>
                   )}
