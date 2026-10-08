@@ -34,17 +34,25 @@ type Project = {
 
 const projects: Project[] = [
   {
-    id: 'taskflow',
-    name: 'TaskFlow',
-    role: 'Backend Developer',
-    summary: 'A collaborative Kanban project management tool featuring drag-and-drop boards, automated overdue email alerts, and an analytics dashboard to track team productivity.',
-    architecture: 'Built on the MERN stack with Socket.IO for real-time state synchronization. Secured via httpOnly JWTs and rate limiting, integrating Gemini 2.5 Flash for AI-driven task prioritization.',
-    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Gemini AI', 'Brevo', 'JWT'],
-    liveUrl:'',
-    githubUrl: 'https://github.com/maryamKR/TaskFlow-Project',
-    images: ['/taskflow-1.png', '/taskflow-2.png', '/taskflow-3.png', '/taskflow-4.png']
+  id: 'upconnect',
+  name: 'UpConnect Agency & Solutions',
+  role: 'Frontend Developer',
+  summary: "Official corporate site for UpConnect agency, delivering an editorial 'Quiet Luxury' design system equipped with seamless dark mode switching and optimized core web vitals.",
+  architecture: "Component driven SPA architecture optimized with route based lazy loading and lazy image loading. Implements interactive animated SVG background meshes with Framer Motion and scalable document head SEO control.",
+  tech: [
+    'React 19',
+    'TypeScript',
+    'Vite',
+    'Tailwind CSS v4',
+    'Framer Motion',
+    'React Helmet Async',
+    'Lucide React'
+  ],
+  liveUrl: 'https://upconnectagency.vercel.app/',
+  githubUrl: '',
+  images: ['/upconnect-1.png','/upconnect-2.png','upconnect-3.png']
   },
-  {
+   {
     id: 'codearena',
     name: 'CodeArena',
     role: 'Backend Developer',
@@ -56,16 +64,28 @@ const projects: Project[] = [
     images: ['/codearena-1.png', '/codearena-2.png', '/codearena-3.png', '/codearena-4.png', '/codearena-5.png']
   },
   {
-    id: 'b2b-platform',
-    name: 'Deep-Sea Fishing & Storage SPA',
-    role: 'Frontend Developer',
-    summary: 'A bilingual B2B platform for a deep-sea fishing and cold storage enterprise. Designed to showcase international shipping capabilities, facility capacities, and drive client conversions.',
-    architecture: 'Built with React 18 and Vite. Features a custom translation engine for instant locale switching, Framer Motion for fluid UI transitions, and robust anti-scraping protections.',
-    tech: ['React 18', 'Vite', 'Tailwind CSS', 'Framer Motion'],
-    liveUrl: 'https://oceancatchinter.vercel.app/',
-    githubUrl: 'https://github.com/ma44ass/oceancatchinter.git',
-    images: ['/b2b-1.png', '/b2b-2.png', '/b2b-3.png', '/b2b-4.png']
-  }
+    id: 'taskflow',
+    name: 'TaskFlow',
+    role: 'Backend Developer',
+    summary: 'A collaborative Kanban project management tool featuring drag-and-drop boards, automated overdue email alerts, and an analytics dashboard to track team productivity.',
+    architecture: 'Built on the MERN stack with Socket.IO for real-time state synchronization. Secured via httpOnly JWTs and rate limiting, integrating Gemini 2.5 Flash for AI-driven task prioritization.',
+    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Gemini AI', 'Brevo', 'JWT'],
+    liveUrl:'',
+    githubUrl: 'https://github.com/maryamKR/TaskFlow-Project',
+    images: ['/taskflow-1.png', '/taskflow-2.png', '/taskflow-3.png', '/taskflow-4.png']
+  },
+ 
+  // {
+  //   id: 'b2b-platform',
+  //   name: 'Deep-Sea Fishing & Storage SPA',
+  //   role: 'Frontend Developer',
+  //   summary: 'A bilingual B2B platform for a deep-sea fishing and cold storage enterprise. Designed to showcase international shipping capabilities, facility capacities, and drive client conversions.',
+  //   architecture: 'Built with React 18 and Vite. Features a custom translation engine for instant locale switching, Framer Motion for fluid UI transitions, and robust anti-scraping protections.',
+  //   tech: ['React 18', 'Vite', 'Tailwind CSS', 'Framer Motion'],
+  //   liveUrl: 'https://oceancatchinter.vercel.app/',
+  //   githubUrl: '',
+  //   images: ['/b2b-1.png', '/b2b-2.png', '/b2b-3.png', '/b2b-4.png']
+  // }
 ];
 
 const ProjectSwitcher: React.FC = () => {
@@ -221,9 +241,14 @@ const ProjectSwitcher: React.FC = () => {
                       View Live <ExternalLink size={16} />
                     </a>
                   )}
-                  <a href={activeProject.githubUrl} target="_blank" rel="noreferrer" className="brutal-btn-secondary text-sm py-2 px-4 flex-1 sm:flex-none whitespace-nowrap">
-                    Source <Github size={16} />
+                  {activeProject.githubUrl && activeProject.githubUrl.trim() !== "" && (
+                    <a href={activeProject.githubUrl} 
+                    target="_blank" rel="noreferrer" 
+                    className="brutal-btn-secondary text-sm py-2 px-4 flex-1 sm:flex-none whitespace-nowrap">
+                      Source <Github size={16} />
                   </a>
+                  )}
+                  
                 </div>
               </div>
             </motion.div>
