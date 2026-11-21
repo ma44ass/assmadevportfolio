@@ -67,12 +67,25 @@ const projects: Project[] = [
     id: 'taskflow',
     name: 'TaskFlow',
     role: 'Backend Developer',
-    summary: 'A collaborative Kanban project management tool featuring drag-and-drop boards, automated overdue email alerts, and an analytics dashboard to track team productivity.',
-    architecture: 'Built on the MERN stack with Socket.IO for real-time state synchronization. Secured via httpOnly JWTs and rate limiting, integrating Gemini 2.5 Flash for AI-driven task prioritization.',
+    summary:'A real-time collaborative Kanban workspace featuring drag-and-drop boards, automated overdue email reminders, and a productivity analytics dashboard.',
+    architecture: 'Built on the MERN stack with Socket.IO for live multi-user board synchronization, secured via httpOnly JWT cookies and rate limiting, and integrated with Gemini 2.5 Flash for AI-assisted task prioritization',
     tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Gemini AI', 'Brevo', 'JWT'],
     liveUrl:'',
     githubUrl: 'https://github.com/maryamKR/TaskFlow-Project',
     images: ['/taskflow-1.png', '/taskflow-2.png', '/taskflow-3.png', '/taskflow-4.png']
+  },
+{
+    id: 'algovault',
+    name: 'AlgoVault',
+    role: 'Frontend Developer',
+    summary:
+      'A personal algorithm archive for storing, searching, and comparing multi-approach coding solutions across languages, difficulty levels, and problem categories.',
+    architecture:
+      'Built as a responsive React SPA styled with Tailwind CSS, featuring multi-criteria filtering, paginated solution views, and an embedded Ace Editor for syntax-highlighted code display. Automated build and deployment via GitHub Actions CI/CD.',
+    tech: ['React', 'JavaScript', 'Tailwind CSS', 'Ace Editor', 'Vite', 'GitHub Actions'],
+    liveUrl: 'https://ma44ass.github.io/algovault/',
+    githubUrl: 'https://github.com/ma44ass/algovault',
+    images: ['/algovault-2.png', '/algovault-1.png', '/algovault-3.png'],
   },
  
   // {
